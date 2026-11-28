@@ -1,9 +1,9 @@
 name: CI
 
+# Manual until @keystone-charts/core is published to npm: the dev dependency is a local link, which CI cannot install.
+# Then switch it to ^3.0.0 and restore the push and pull_request triggers.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
