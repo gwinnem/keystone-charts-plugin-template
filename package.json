@@ -1,0 +1,45 @@
+{
+  "name": "keystone-charts-plugin-template",
+  "version": "0.1.0",
+  "description": "Template for a Keystone Charts plugin: a custom series type and a chart plugin, with tests and a build",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,json,md,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md,yml}\"",
+    "verify": "pnpm type-check && pnpm build && pnpm test"
+  },
+  "peerDependencies": {
+    "@keystone-charts/core": "^3.0.0"
+  },
+  "devDependencies": {
+    "@keystone-charts/core": "link:../keystone-charts-financial/packages/core",
+    "@types/node": "^20.9.0",
+    "jsdom": "^24.0.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.10.0"
+}
